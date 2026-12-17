@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in staging|prod) ;; *) echo 'Expected staging or prod' >&2; exit 2;; esac
+mkdir -p "env/$1"
+tar -xzf warehousehub.tar.gz -C "env/$1" index.html
+echo "Simulated deployment: env/$1"

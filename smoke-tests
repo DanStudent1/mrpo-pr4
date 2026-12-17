@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in staging|prod) ;; *) exit 2;; esac
+sh test.sh "env/$1"
+cmp build/index.html "env/$1/index.html"
+echo "PASS: $1 matches the build"
